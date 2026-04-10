@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Gems | Premium Jewelry Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+* { margin:0;padding:0;box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:#1c1917;color:#fffbeb;font-family:system-ui,sans-serif;line-height:1.6 }
+.nav-link { color:#fffbeb80;text-decoration:none;font-size:0.875rem;transition:color 0.3s }
+.nav-link:hover { color:#fbbf24 }
+.footer-link { color:#fffbeb60;text-decoration:none;font-size:0.875rem;transition:color 0.3s }
+.footer-link:hover { color:#fbbf24 }
+.hero-text { font-size:2rem;font-family:'Cormorant Garamond',serif;font-weight:700 }
+@media(min-width:768px){ .hero-text{font-size:3.5rem} }
+@media(min-width:1024px){ .hero-text{font-size:4.5rem} }
+.accent { color:#fbbf24 }
+.accent-bg { background:#fbbf24;color:#1c1917 }
+.btn { display:inline-block;padding:0.75rem 2rem;border-radius:0.5rem;text-decoration:none;font-weight:500;transition:all 0.3s }
+.btn-primary { background:#fbbf24;color:#1c1917 }
+.btn-primary:hover { opacity:0.9;transform:translateY(-2px) }
+.btn-outline { border:1px solid #fffbeb40;color:#fffbeb }
+.btn-outline:hover { border-color:#fbbf24;color:#fbbf24 }
+.card { background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);border-radius:0.75rem;padding:1.5rem }
+.input { width:100%;padding:1rem 1.5rem;background:rgba(255,255,255,0.05);border:1px solid #fffbeb30;border-radius:0.5rem;color:#fffbeb;outline:none;transition:border-color 0.3s }
+.input:focus { border-color:#fbbf24 }
+.input::placeholder { color:#fffbeb50 }
+</style>
+</head>
+<body class="overflow-x-hidden">
+    <div id="canvas-container" style="position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.3"></div>
+    
+<nav class="fixed top-0 left-0 right-0 z-50" style="background:#1c1917;backdrop-filter:blur(10px);border-bottom:1px solid #fbbf2420">
+    <div class="max-w-7xl mx-auto px-4 py-3 md:py-4 flex justify-between items-center">
+        <a href="index.html" style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:#fbbf24">Golden Gems</a>
+        <div class="hidden md:flex space-x-6 lg:space-x-8">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <button class="md:hidden p-2" onclick="document.getElementById('mmenu').classList.toggle('hidden')" style="color:#fbbf24">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+    </div>
+    <div id="mmenu" class="hidden md:hidden px-4 pb-4" style="background:#1c1917">
+        <a href="index.html" class="block py-3 nav-link border-b" style="border-color:#fbbf2430">Home</a>
+        <a href="products.html" class="block py-3 nav-link border-b" style="border-color:#fbbf2430">Products</a>
+        <a href="about.html" class="block py-3 nav-link border-b" style="border-color:#fbbf2430">About</a>
+        <a href="contact.html" class="block py-3 nav-link">Contact</a>
+    </div>
+</nav>
+    <section class="min-h-screen flex items-center justify-center pt-24 px-4" style="background:linear-gradient(180deg,#1c1917 0%,#1c1917ee 100%)">
+        <div class="text-center max-w-4xl">
+            <p class="text-xs md:text-sm uppercase tracking-widest mb-4" style="color:#fffbeb60" data-aos="fade-down">Welcome to</p>
+            <h1 class="hero-text mb-6" data-aos="fade-up"><span class="accent">Golden Gems</span></h1>
+            <p class="text-lg md:text-xl mb-8" style="color:#fffbeb80" data-aos="fade-up" data-aos-delay="200">Discover premium jewelry products</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="400">
+                <a href="products.html" class="btn btn-primary">Explore</a>
+                <a href="about.html" class="btn btn-outline">About</a>
+            </div>
+        </div>
+    </section>
+    <section class="py-16 px-4" style="background:#1c1917">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:#fbbf24;margin-bottom:3rem" data-aos="fade-up">Why Choose Us</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="card" data-aos="fade-up" data-aos-delay="0"><span style="font-size:2.5rem">💎</span><h3 style="font-weight:600;margin:1rem 0;color:#fbbf24">Quality First</h3><p style="color:#fffbeb70;font-size:0.875rem">Premium products curated for you</p></div>
+                <div class="card" data-aos="fade-up" data-aos-delay="100"><span style="font-size:2.5rem">🚚</span><h3 style="font-weight:600;margin:1rem 0;color:#fbbf24">Fast Delivery</h3><p style="color:#fffbeb70;font-size:0.875rem">Quick shipping worldwide</p></div>
+                <div class="card" data-aos="fade-up" data-aos-delay="200"><span style="font-size:2.5rem">⭐</span><h3 style="font-weight:600;margin:1rem 0;color:#fbbf24">Best Support</h3><p style="color:#fffbeb70;font-size:0.875rem">24/7 customer assistance</p></div>
+            </div>
+        </div>
+    </section>
+    
+<footer style="padding:2rem 0;border-top:1px solid #fbbf2430;background:#1c1917;color:#fffbeb">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-8">
+            <div>
+                <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:#fbbf24;margin-bottom:0.75rem">Golden Gems</h3>
+                <p style="color:#fffbeb80;font-size:0.875rem">Premium jewelry since 2026.</p>
+            </div>
+            <div>
+                <h4 style="font-weight:600;margin-bottom:0.75rem;color:#fffbeb">Quick Links</h4>
+                <div class="flex flex-col space-y-2">
+                    <a href="products.html" class="footer-link">Products</a>
+                    <a href="about.html" class="footer-link">About</a>
+                    <a href="contact.html" class="footer-link">Contact</a>
+                </div>
+            </div>
+            <div>
+                <h4 style="font-weight:600;margin-bottom:0.75rem;color:#fffbeb">Contact</h4>
+                <p style="color:#fffbeb80;font-size:0.875rem">info@goldengems.com</p>
+                <p style="color:#fffbeb80;font-size:0.875rem">+1 234 567 8900</p>
+            </div>
+        </div>
+        <div style="text-align:center;padding-top:1rem;border-top:1px solid #fbbf2420">
+            <p style="color:#fffbeb60;font-size:0.75rem">© 2026 Golden Gems. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+    <script>AOS.init({duration:800,once:true});</script>
+    <script>
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,1e3),renderer=new THREE.WebGLRenderer({alpha:true});
+renderer.setSize(innerWidth,innerHeight);document.getElementById('canvas-container').appendChild(renderer.domElement);camera.position.z=5;
+const colors = [0xfbbf24];
+for(let i=0;i<100;i++){
+    const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.15,16,16),new THREE.MeshStandardMaterial({color:colors[0],metalness:0.5,roughness:0.5}));
+    sphere.position.set((Math.random()-.5)*20,(Math.random()-.5)*20,(Math.random()-.5)*20);
+    scene.add(sphere);
+}
+scene.add(new THREE.PointLight(colors[0],1,50));scene.add(new THREE.AmbientLight(0xffffff,0.5));
+(function animate(){requestAnimationFrame(animate);scene.rotation.y+=0.001;renderer.render(scene,camera)})();
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+    </script>
+</body>
+</html>
