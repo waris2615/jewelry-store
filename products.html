@@ -3,131 +3,274 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Products | Golden Gems</title>
+    <title>Collections | Golden Gems</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap');
 * { margin:0;padding:0;box-sizing:border-box; }
 html { scroll-behavior:smooth; }
-body { background:#1c1917;color:#fffbeb;font-family:system-ui,sans-serif;line-height:1.6 }
-.nav-link { color:#fffbeb80;text-decoration:none;font-size:0.875rem;transition:color 0.3s }
-.nav-link:hover { color:#fbbf24 }
-.footer-link { color:#fffbeb60;text-decoration:none;font-size:0.875rem;transition:color 0.3s }
-.footer-link:hover { color:#fbbf24 }
-.hero-text { font-size:2rem;font-family:'Cormorant Garamond',serif;font-weight:700 }
-@media(min-width:768px){ .hero-text{font-size:3.5rem} }
-@media(min-width:1024px){ .hero-text{font-size:4.5rem} }
-.accent { color:#fbbf24 }
-.accent-bg { background:#fbbf24;color:#1c1917 }
-.btn { display:inline-block;padding:0.75rem 2rem;border-radius:0.5rem;text-decoration:none;font-weight:500;transition:all 0.3s }
-.btn-primary { background:#fbbf24;color:#1c1917 }
-.btn-primary:hover { opacity:0.9;transform:translateY(-2px) }
-.btn-outline { border:1px solid #fffbeb40;color:#fffbeb }
-.btn-outline:hover { border-color:#fbbf24;color:#fbbf24 }
-.card { background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);border-radius:0.75rem;padding:1.5rem }
-.input { width:100%;padding:1rem 1.5rem;background:rgba(255,255,255,0.05);border:1px solid #fffbeb30;border-radius:0.5rem;color:#fffbeb;outline:none;transition:border-color 0.3s }
-.input:focus { border-color:#fbbf24 }
-.input::placeholder { color:#fffbeb50 }
+body { background:#050505;color:#fdfbf7;font-family:'Inter', sans-serif;line-height:1.6; overflow-x:hidden; }
+h1, h2, h3, h4, h5, h6, .serif { font-family:'Cormorant Garamond', serif; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+
+/* Navigation */
+.nav-container { background:rgba(5,5,5,0.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,175,55,0.15); transition: all 0.3s ease; }
+.nav-link { color:rgba(253,251,247,0.7);text-decoration:none;font-size:0.85rem;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.3s;position:relative; }
+.nav-link:hover, .nav-link.active { color:#d4af37; }
+.nav-link::after { content:'';position:absolute;width:0;height:1px;bottom:-4px;left:0;background:linear-gradient(90deg, transparent, #d4af37, transparent);transition:width 0.3s ease; }
+.nav-link:hover::after, .nav-link.active::after { width:100%; }
+
+/* Footer */
+.footer-link { color:rgba(253,251,247,0.5);text-decoration:none;font-size:0.85rem;transition:color 0.3s;letter-spacing:0.05em; }
+.footer-link:hover { color:#d4af37; }
+
+/* Typography */
+.hero-text { font-size:3rem;font-weight:600;line-height:1.1;letter-spacing:-0.02em; }
+@media(min-width:768px){ .hero-text{font-size:4.5rem} }
+@media(min-width:1024px){ .hero-text{font-size:6rem} }
+.subtitle { font-size:1rem;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;color:rgba(212,175,55,0.8); }
+
+/* Gradients & Accents */
+.gold-text { background:linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);-webkit-background-clip:text;background-clip:text;color:transparent; }
+.gold-gradient-bg { background:linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%); }
+
+/* Buttons */
+.btn { display:inline-flex;align-items:center;justify-content:center;padding:0.875rem 2.5rem;border-radius:0px;text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);position:relative;overflow:hidden; }
+.btn-primary { background:linear-gradient(135deg, #d4af37, #aa771c);color:#050505;border:1px solid transparent; }
+.btn-primary:hover { transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(212,175,55,0.5); }
+.btn-primary::before { content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);transition:left 0.5s; }
+.btn-primary:hover::before { left:100%; }
+.btn-outline { border:1px solid rgba(212,175,55,0.4);color:#fdfbf7;background:transparent; }
+.btn-outline:hover { border-color:#d4af37;background:rgba(212,175,55,0.05);color:#d4af37; }
+
+/* Product Cards */
+.product-card { background:rgba(15,15,15,0.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.03);border-top:1px solid rgba(255,255,255,0.08);border-left:1px solid rgba(255,255,255,0.08);border-radius:2px;padding:2rem;transition:all 0.5s cubic-bezier(0.4, 0, 0.2, 1); position:relative; overflow:hidden;}
+.product-card::before { content:'';position:absolute;inset:0;background:radial-gradient(circle at top right, rgba(212,175,55,0.1), transparent 70%);opacity:0;transition:opacity 0.5s;pointer-events:none; }
+.product-card:hover { transform:translateY(-10px);box-shadow:0 30px 50px -20px rgba(0,0,0,0.8); border-color:rgba(212,175,55,0.3); }
+.product-card:hover::before { opacity:1; }
+.product-image-container { position:relative; overflow:hidden; border-radius:2px; background:linear-gradient(135deg,#0a0a0c,#111); margin-bottom: 1.5rem;}
+.product-image-container::after { content:''; position:absolute; inset:0; border:1px solid rgba(212,175,55,0.2); pointer-events:none; opacity:0; transition:opacity 0.5s;}
+.product-card:hover .product-image-container::after { opacity:1; }
+.product-image { transition:transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+.product-card:hover .product-image { transform:scale(1.05); }
+
+.input { width:100%;padding:1.25rem;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);color:#fdfbf7;outline:none;transition:all 0.3s;font-family:'Inter', sans-serif;font-size:0.9rem;border-radius:2px; }
+.input:focus { border-color:#d4af37;background:rgba(255,255,255,0.05);box-shadow:0 0 15px rgba(212,175,55,0.1); }
+.input::placeholder { color:rgba(253,251,247,0.3);letter-spacing:0.05em; }
 </style>
 </head>
 <body>
     
-<nav class="fixed top-0 left-0 right-0 z-50" style="background:#1c1917;backdrop-filter:blur(10px);border-bottom:1px solid #fbbf2420">
-    <div class="max-w-7xl mx-auto px-4 py-3 md:py-4 flex justify-between items-center">
-        <a href="index.html" style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:#fbbf24">Golden Gems</a>
-        <div class="hidden md:flex space-x-6 lg:space-x-8">
-            <a href="index.html" class="nav-link">Home</a>
-            <a href="products.html" class="nav-link">Products</a>
-            <a href="about.html" class="nav-link">About</a>
-            <a href="contact.html" class="nav-link">Contact</a>
-        </div>
-        <button class="md:hidden p-2" onclick="document.getElementById('mmenu').classList.toggle('hidden')" style="color:#fbbf24">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-    </div>
-    <div id="mmenu" class="hidden md:hidden px-4 pb-4" style="background:#1c1917">
-        <a href="index.html" class="block py-3 nav-link border-b" style="border-color:#fbbf2430">Home</a>
-        <a href="products.html" class="block py-3 nav-link border-b" style="border-color:#fbbf2430">Products</a>
-        <a href="about.html" class="block py-3 nav-link border-b" style="border-color:#fbbf2430">About</a>
-        <a href="contact.html" class="block py-3 nav-link">Contact</a>
-    </div>
-</nav>
-    <section class="pt-28 pb-16 px-4" style="background:#1c1917">
-        <div class="max-w-7xl mx-auto">
-            <h1 style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;text-align:center;margin-bottom:3rem;color:#fffbeb" data-aos="fade-up">Our Products</h1>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"><div class="card" data-aos="fade-up" data-aos-delay="0">
-<div class="aspect-square rounded-lg mb-4 flex items-center justify-center" style="background:linear-gradient(135deg,#1c1917,#1c1917dd)"><span style="font-size:3rem">💎</span></div>
-<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.125rem;margin-bottom:0.5rem;color:#fffbeb">Product 1</h3>
-<p style="color:#fffbeb60;font-size:0.875rem;margin-bottom:0.75rem">Premium quality jewelry</p>
-<p style="font-weight:600;color:#fbbf24">$99</p>
-</div><div class="card" data-aos="fade-up" data-aos-delay="100">
-<div class="aspect-square rounded-lg mb-4 flex items-center justify-center" style="background:linear-gradient(135deg,#1c1917,#1c1917dd)"><span style="font-size:3rem">💎</span></div>
-<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.125rem;margin-bottom:0.5rem;color:#fffbeb">Product 2</h3>
-<p style="color:#fffbeb60;font-size:0.875rem;margin-bottom:0.75rem">Premium quality jewelry</p>
-<p style="font-weight:600;color:#fbbf24">$167</p>
-</div><div class="card" data-aos="fade-up" data-aos-delay="200">
-<div class="aspect-square rounded-lg mb-4 flex items-center justify-center" style="background:linear-gradient(135deg,#1c1917,#1c1917dd)"><span style="font-size:3rem">💎</span></div>
-<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.125rem;margin-bottom:0.5rem;color:#fffbeb">Product 3</h3>
-<p style="color:#fffbeb60;font-size:0.875rem;margin-bottom:0.75rem">Premium quality jewelry</p>
-<p style="font-weight:600;color:#fbbf24">$194</p>
-</div><div class="card" data-aos="fade-up" data-aos-delay="300">
-<div class="aspect-square rounded-lg mb-4 flex items-center justify-center" style="background:linear-gradient(135deg,#1c1917,#1c1917dd)"><span style="font-size:3rem">💎</span></div>
-<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.125rem;margin-bottom:0.5rem;color:#fffbeb">Product 4</h3>
-<p style="color:#fffbeb60;font-size:0.875rem;margin-bottom:0.75rem">Premium quality jewelry</p>
-<p style="font-weight:600;color:#fbbf24">$153</p>
-</div><div class="card" data-aos="fade-up" data-aos-delay="400">
-<div class="aspect-square rounded-lg mb-4 flex items-center justify-center" style="background:linear-gradient(135deg,#1c1917,#1c1917dd)"><span style="font-size:3rem">💎</span></div>
-<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.125rem;margin-bottom:0.5rem;color:#fffbeb">Product 5</h3>
-<p style="color:#fffbeb60;font-size:0.875rem;margin-bottom:0.75rem">Premium quality jewelry</p>
-<p style="font-weight:600;color:#fbbf24">$87</p>
-</div><div class="card" data-aos="fade-up" data-aos-delay="500">
-<div class="aspect-square rounded-lg mb-4 flex items-center justify-center" style="background:linear-gradient(135deg,#1c1917,#1c1917dd)"><span style="font-size:3rem">💎</span></div>
-<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.125rem;margin-bottom:0.5rem;color:#fffbeb">Product 6</h3>
-<p style="color:#fffbeb60;font-size:0.875rem;margin-bottom:0.75rem">Premium quality jewelry</p>
-<p style="font-weight:600;color:#fbbf24">$184</p>
-</div><div class="card" data-aos="fade-up" data-aos-delay="600">
-<div class="aspect-square rounded-lg mb-4 flex items-center justify-center" style="background:linear-gradient(135deg,#1c1917,#1c1917dd)"><span style="font-size:3rem">💎</span></div>
-<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.125rem;margin-bottom:0.5rem;color:#fffbeb">Product 7</h3>
-<p style="color:#fffbeb60;font-size:0.875rem;margin-bottom:0.75rem">Premium quality jewelry</p>
-<p style="font-weight:600;color:#fbbf24">$45</p>
-</div><div class="card" data-aos="fade-up" data-aos-delay="700">
-<div class="aspect-square rounded-lg mb-4 flex items-center justify-center" style="background:linear-gradient(135deg,#1c1917,#1c1917dd)"><span style="font-size:3rem">💎</span></div>
-<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.125rem;margin-bottom:0.5rem;color:#fffbeb">Product 8</h3>
-<p style="color:#fffbeb60;font-size:0.875rem;margin-bottom:0.75rem">Premium quality jewelry</p>
-<p style="font-weight:600;color:#fbbf24">$60</p>
-</div></div>
-        </div>
-    </section>
-    
-<footer style="padding:2rem 0;border-top:1px solid #fbbf2430;background:#1c1917;color:#fffbeb">
-    <div class="max-w-7xl mx-auto px-4">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-8">
-            <div>
-                <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:#fbbf24;margin-bottom:0.75rem">Golden Gems</h3>
-                <p style="color:#fffbeb80;font-size:0.875rem">Premium jewelry since 2026.</p>
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-container">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="url(#goldGrad)" stroke="#d4af37" stroke-width="0.5"/>
+                    <path d="M2 17L12 22L22 17" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="goldGrad" x1="2" y1="2" x2="22" y2="12" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#bf953f"/>
+                            <stop offset="0.5" stop-color="#fcf6ba"/>
+                            <stop offset="1" stop-color="#aa771c"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="serif text-xl md:text-2xl font-bold tracking-wide" style="color:#fdfbf7">Golden Gems</span>
+            </a>
+            <div class="hidden md:flex space-x-10">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link active">Collections</a>
+                <a href="about.html" class="nav-link">Atelier</a>
+                <a href="contact.html" class="nav-link">Contact</a>
             </div>
-            <div>
-                <h4 style="font-weight:600;margin-bottom:0.75rem;color:#fffbeb">Quick Links</h4>
-                <div class="flex flex-col space-y-2">
-                    <a href="products.html" class="footer-link">Products</a>
-                    <a href="about.html" class="footer-link">About</a>
-                    <a href="contact.html" class="footer-link">Contact</a>
+            <button class="md:hidden p-2 text-white hover:text-[#d4af37] transition-colors" onclick="document.getElementById('mmenu').classList.toggle('hidden'); document.getElementById('mmenu').classList.toggle('opacity-0'); document.getElementById('mmenu').classList.toggle('translate-y-[-10px]')">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+        <div id="mmenu" class="hidden md:hidden absolute w-full bg-[#0a0a0c] border-b border-[#d4af37]/20 transition-all duration-300 opacity-0 translate-y-[-10px]">
+            <div class="px-6 py-4 flex flex-col space-y-4">
+                <a href="index.html" class="nav-link block w-full py-2">Home</a>
+                <a href="products.html" class="nav-link active block w-full py-2">Collections</a>
+                <a href="about.html" class="nav-link block w-full py-2">Atelier</a>
+                <a href="contact.html" class="nav-link block w-full py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-32 pb-24 px-6 relative bg-[#050505]">
+        <div class="absolute top-0 left-0 w-full h-[500px] bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.08)_0%,transparent_70%)] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <p class="subtitle mb-4" data-aos="fade-down">Curated Selections</p>
+                <h1 class="serif text-4xl md:text-5xl font-bold text-white mb-6" data-aos="fade-up" data-aos-delay="100">Our <span class="gold-text">Collections</span></h1>
+                <div class="flex justify-center space-x-6 mt-8" data-aos="fade-up" data-aos-delay="200">
+                    <button class="text-xs uppercase tracking-[0.2em] text-[#d4af37] pb-1 border-b border-[#d4af37]">All</button>
+                    <button class="text-xs uppercase tracking-[0.2em] text-white/50 hover:text-white transition-colors">Rings</button>
+                    <button class="text-xs uppercase tracking-[0.2em] text-white/50 hover:text-white transition-colors">Necklaces</button>
+                    <button class="text-xs uppercase tracking-[0.2em] text-white/50 hover:text-white transition-colors">Earrings</button>
                 </div>
             </div>
-            <div>
-                <h4 style="font-weight:600;margin-bottom:0.75rem;color:#fffbeb">Contact</h4>
-                <p style="color:#fffbeb80;font-size:0.875rem">info@goldengems.com</p>
-                <p style="color:#fffbeb80;font-size:0.875rem">+1 234 567 8900</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="product-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="product-image-container aspect-[4/5] flex items-center justify-center relative">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f66128665?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Diamond Ring" class="product-image w-full h-full object-cover absolute inset-0 opacity-80 mix-blend-lighten">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-transparent"></div>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-[#d4af37] mb-2">Bridal Collection</p>
+                    <h3 class="serif text-xl mb-1 text-white">Eternity Diamond Ring</h3>
+                    <p class="font-light text-white/70 text-sm mt-4">$4,500</p>
+                </div>
+
+                <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="product-image-container aspect-[4/5] flex items-center justify-center relative">
+                        <img src="https://images.unsplash.com/photo-1599643477874-ceca844c8df6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Gold Necklace" class="product-image w-full h-full object-cover absolute inset-0 opacity-80 mix-blend-lighten">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-transparent"></div>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-[#d4af37] mb-2">Heritage Collection</p>
+                    <h3 class="serif text-xl mb-1 text-white">Aura Gold Necklace</h3>
+                    <p class="font-light text-white/70 text-sm mt-4">$2,100</p>
+                </div>
+
+                <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="product-image-container aspect-[4/5] flex items-center justify-center relative">
+                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pearl Earrings" class="product-image w-full h-full object-cover absolute inset-0 opacity-80 mix-blend-lighten">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-transparent"></div>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-[#d4af37] mb-2">Lumina Collection</p>
+                    <h3 class="serif text-xl mb-1 text-white">Tahitian Pearl Drop</h3>
+                    <p class="font-light text-white/70 text-sm mt-4">$1,850</p>
+                </div>
+
+                <div class="product-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="product-image-container aspect-[4/5] flex items-center justify-center relative">
+                        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sapphire Ring" class="product-image w-full h-full object-cover absolute inset-0 opacity-80 mix-blend-lighten">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-transparent"></div>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-[#d4af37] mb-2">High Jewelry</p>
+                    <h3 class="serif text-xl mb-1 text-white">Royal Sapphire Ring</h3>
+                    <p class="font-light text-white/70 text-sm mt-4">$8,900</p>
+                </div>
+
+                <div class="product-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="product-image-container aspect-[4/5] flex items-center justify-center relative">
+                        <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Diamond Bracelet" class="product-image w-full h-full object-cover absolute inset-0 opacity-80 mix-blend-lighten">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-transparent"></div>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-[#d4af37] mb-2">Heritage Collection</p>
+                    <h3 class="serif text-xl mb-1 text-white">Tennis Bracelet</h3>
+                    <p class="font-light text-white/70 text-sm mt-4">$5,400</p>
+                </div>
+
+                <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="product-image-container aspect-[4/5] flex items-center justify-center relative">
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Diamond Studs" class="product-image w-full h-full object-cover absolute inset-0 opacity-80 mix-blend-lighten">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-transparent"></div>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-[#d4af37] mb-2">Essential Collection</p>
+                    <h3 class="serif text-xl mb-1 text-white">Solitaire Studs</h3>
+                    <p class="font-light text-white/70 text-sm mt-4">$2,800</p>
+                </div>
+
+                <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="product-image-container aspect-[4/5] flex items-center justify-center relative">
+                        <img src="https://images.unsplash.com/photo-1599643478514-4699321557d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Rose Gold Ring" class="product-image w-full h-full object-cover absolute inset-0 opacity-80 mix-blend-lighten">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-transparent"></div>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-[#d4af37] mb-2">Bridal Collection</p>
+                    <h3 class="serif text-xl mb-1 text-white">Rose Gold Halo</h3>
+                    <p class="font-light text-white/70 text-sm mt-4">$3,200</p>
+                </div>
+
+                <div class="product-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="product-image-container aspect-[4/5] flex items-center justify-center relative">
+                        <img src="https://images.unsplash.com/photo-1573408301145-b98c41d1aee8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Emerald Pendant" class="product-image w-full h-full object-cover absolute inset-0 opacity-80 mix-blend-lighten">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-transparent"></div>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-[#d4af37] mb-2">High Jewelry</p>
+                    <h3 class="serif text-xl mb-1 text-white">Emerald Cascade</h3>
+                    <p class="font-light text-white/70 text-sm mt-4">$12,500</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-16" data-aos="fade-up">
+                <button class="btn btn-outline">Load More</button>
             </div>
         </div>
-        <div style="text-align:center;padding-top:1rem;border-top:1px solid #fbbf2420">
-            <p style="color:#fffbeb60;font-size:0.75rem">© 2026 Golden Gems. All rights reserved.</p>
+    </section>
+
+    <footer class="bg-[#050505] pt-20 pb-10 px-6 relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="md:col-span-2">
+                    <a href="index.html" class="flex items-center gap-2 mb-6">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#d4af37"/>
+                        </svg>
+                        <span class="serif text-2xl font-bold text-white">Golden Gems</span>
+                    </a>
+                    <p class="text-white/40 text-sm font-light leading-relaxed max-w-sm mb-8">Curating the world's most exquisite fine jewelry since 2026. A commitment to uncompromising quality and timeless elegance.</p>
+
+                    <!-- Newsletter -->
+                    <div class="flex max-w-md">
+                        <input type="email" placeholder="Subscribe to our newsletter" class="input !rounded-r-none !border-r-0 !bg-transparent !py-3 focus:!box-shadow-none">
+                        <button class="bg-[#d4af37] text-black px-6 text-xs uppercase tracking-widest font-semibold hover:bg-white transition-colors">Join</button>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="serif text-xl mb-6 text-white">Collections</h4>
+                    <div class="flex flex-col space-y-4">
+                        <a href="products.html" class="footer-link">Bridal</a>
+                        <a href="products.html" class="footer-link">High Jewelry</a>
+                        <a href="products.html" class="footer-link">Watches</a>
+                        <a href="products.html" class="footer-link">Gifts</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="serif text-xl mb-6 text-white">Maison</h4>
+                    <div class="flex flex-col space-y-4">
+                        <a href="about.html" class="footer-link">Our Heritage</a>
+                        <a href="about.html" class="footer-link">Craftsmanship</a>
+                        <a href="contact.html" class="footer-link">Boutiques</a>
+                        <a href="contact.html" class="footer-link">Client Services</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/10 text-xs text-white/30 font-light tracking-wider uppercase">
+                <p>© 2026 Golden Gems. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-[#d4af37] transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-[#d4af37] transition-colors">Terms</a>
+                </div>
+            </div>
         </div>
-    </div>
-</footer>
-    <script>AOS.init({duration:800,once:true})</script>
+    </footer>
+
+    <script>
+        AOS.init({duration: 1000, once: true, offset: 50});
+
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.nav-container');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(5,5,5,0.95)';
+                nav.style.borderBottom = '1px solid rgba(212,175,55,0.2)';
+            } else {
+                nav.style.background = 'rgba(5,5,5,0.5)';
+                nav.style.borderBottom = '1px solid rgba(212,175,55,0.05)';
+            }
+        });
+    </script>
 </body>
 </html>

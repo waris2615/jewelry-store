@@ -3,121 +3,395 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Golden Gems | Premium Jewelry Store</title>
+    <title>Golden Gems | Premium Jewelry</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap');
 * { margin:0;padding:0;box-sizing:border-box; }
 html { scroll-behavior:smooth; }
-body { background:#1c1917;color:#fffbeb;font-family:system-ui,sans-serif;line-height:1.6 }
-.nav-link { color:#fffbeb80;text-decoration:none;font-size:0.875rem;transition:color 0.3s }
-.nav-link:hover { color:#fbbf24 }
-.footer-link { color:#fffbeb60;text-decoration:none;font-size:0.875rem;transition:color 0.3s }
-.footer-link:hover { color:#fbbf24 }
-.hero-text { font-size:2rem;font-family:'Cormorant Garamond',serif;font-weight:700 }
-@media(min-width:768px){ .hero-text{font-size:3.5rem} }
-@media(min-width:1024px){ .hero-text{font-size:4.5rem} }
-.accent { color:#fbbf24 }
-.accent-bg { background:#fbbf24;color:#1c1917 }
-.btn { display:inline-block;padding:0.75rem 2rem;border-radius:0.5rem;text-decoration:none;font-weight:500;transition:all 0.3s }
-.btn-primary { background:#fbbf24;color:#1c1917 }
-.btn-primary:hover { opacity:0.9;transform:translateY(-2px) }
-.btn-outline { border:1px solid #fffbeb40;color:#fffbeb }
-.btn-outline:hover { border-color:#fbbf24;color:#fbbf24 }
-.card { background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);border-radius:0.75rem;padding:1.5rem }
-.input { width:100%;padding:1rem 1.5rem;background:rgba(255,255,255,0.05);border:1px solid #fffbeb30;border-radius:0.5rem;color:#fffbeb;outline:none;transition:border-color 0.3s }
-.input:focus { border-color:#fbbf24 }
-.input::placeholder { color:#fffbeb50 }
+body { background:#050505;color:#fdfbf7;font-family:'Inter', sans-serif;line-height:1.6; overflow-x:hidden; }
+h1, h2, h3, h4, h5, h6, .serif { font-family:'Cormorant Garamond', serif; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+
+/* Navigation */
+.nav-container { background:rgba(5,5,5,0.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,175,55,0.15); transition: all 0.3s ease; }
+.nav-link { color:rgba(253,251,247,0.7);text-decoration:none;font-size:0.85rem;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.3s;position:relative; }
+.nav-link:hover, .nav-link.active { color:#d4af37; }
+.nav-link::after { content:'';position:absolute;width:0;height:1px;bottom:-4px;left:0;background:linear-gradient(90deg, transparent, #d4af37, transparent);transition:width 0.3s ease; }
+.nav-link:hover::after, .nav-link.active::after { width:100%; }
+
+/* Footer */
+.footer-link { color:rgba(253,251,247,0.5);text-decoration:none;font-size:0.85rem;transition:color 0.3s;letter-spacing:0.05em; }
+.footer-link:hover { color:#d4af37; }
+
+/* Typography */
+.hero-text { font-size:3rem;font-weight:600;line-height:1.1;letter-spacing:-0.02em; }
+@media(min-width:768px){ .hero-text{font-size:4.5rem} }
+@media(min-width:1024px){ .hero-text{font-size:6rem} }
+.subtitle { font-size:1rem;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;color:rgba(212,175,55,0.8); }
+
+/* Gradients & Accents */
+.gold-text { background:linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);-webkit-background-clip:text;background-clip:text;color:transparent; }
+.gold-gradient-bg { background:linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%); }
+
+/* Buttons */
+.btn { display:inline-flex;align-items:center;justify-content:center;padding:0.875rem 2.5rem;border-radius:0px;text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);position:relative;overflow:hidden; }
+.btn-primary { background:linear-gradient(135deg, #d4af37, #aa771c);color:#050505;border:1px solid transparent; }
+.btn-primary:hover { transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(212,175,55,0.5); }
+.btn-primary::before { content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);transition:left 0.5s; }
+.btn-primary:hover::before { left:100%; }
+.btn-outline { border:1px solid rgba(212,175,55,0.4);color:#fdfbf7;background:transparent; }
+.btn-outline:hover { border-color:#d4af37;background:rgba(212,175,55,0.05);color:#d4af37; }
+
+/* Cards & UI */
+.glass-card { background:rgba(15,15,15,0.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.03);border-top:1px solid rgba(255,255,255,0.08);border-left:1px solid rgba(255,255,255,0.08);border-radius:2px;padding:2.5rem;transition:transform 0.4s, box-shadow 0.4s; position:relative; overflow:hidden;}
+.glass-card::after { content:'';position:absolute;inset:0;background:radial-gradient(circle at top right, rgba(212,175,55,0.1), transparent 50%);opacity:0;transition:opacity 0.4s;pointer-events:none; }
+.glass-card:hover { transform:translateY(-5px);box-shadow:0 20px 40px -20px rgba(0,0,0,0.8); border-color:rgba(212,175,55,0.2); }
+.glass-card:hover::after { opacity:1; }
+
+.input { width:100%;padding:1.25rem;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);color:#fdfbf7;outline:none;transition:all 0.3s;font-family:'Inter', sans-serif;font-size:0.9rem;border-radius:2px; }
+.input:focus { border-color:#d4af37;background:rgba(255,255,255,0.05);box-shadow:0 0 15px rgba(212,175,55,0.1); }
+.input::placeholder { color:rgba(253,251,247,0.3);letter-spacing:0.05em; }
+
+/* 3D Canvas */
+#canvas-container { position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.8; mix-blend-mode: screen;}
+#content-wrapper { position:relative;z-index:10; }
 </style>
 </head>
-<body class="overflow-x-hidden">
-    <div id="canvas-container" style="position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.3"></div>
+<body>
+    <div id="canvas-container"></div>
     
-<nav class="fixed top-0 left-0 right-0 z-50" style="background:#1c1917;backdrop-filter:blur(10px);border-bottom:1px solid #fbbf2420">
-    <div class="max-w-7xl mx-auto px-4 py-3 md:py-4 flex justify-between items-center">
-        <a href="index.html" style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:#fbbf24">Golden Gems</a>
-        <div class="hidden md:flex space-x-6 lg:space-x-8">
-            <a href="index.html" class="nav-link">Home</a>
-            <a href="products.html" class="nav-link">Products</a>
-            <a href="about.html" class="nav-link">About</a>
-            <a href="contact.html" class="nav-link">Contact</a>
-        </div>
-        <button class="md:hidden p-2" onclick="document.getElementById('mmenu').classList.toggle('hidden')" style="color:#fbbf24">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-    </div>
-    <div id="mmenu" class="hidden md:hidden px-4 pb-4" style="background:#1c1917">
-        <a href="index.html" class="block py-3 nav-link border-b" style="border-color:#fbbf2430">Home</a>
-        <a href="products.html" class="block py-3 nav-link border-b" style="border-color:#fbbf2430">Products</a>
-        <a href="about.html" class="block py-3 nav-link border-b" style="border-color:#fbbf2430">About</a>
-        <a href="contact.html" class="block py-3 nav-link">Contact</a>
-    </div>
-</nav>
-    <section class="min-h-screen flex items-center justify-center pt-24 px-4" style="background:linear-gradient(180deg,#1c1917 0%,#1c1917ee 100%)">
-        <div class="text-center max-w-4xl">
-            <p class="text-xs md:text-sm uppercase tracking-widest mb-4" style="color:#fffbeb60" data-aos="fade-down">Welcome to</p>
-            <h1 class="hero-text mb-6" data-aos="fade-up"><span class="accent">Golden Gems</span></h1>
-            <p class="text-lg md:text-xl mb-8" style="color:#fffbeb80" data-aos="fade-up" data-aos-delay="200">Discover premium jewelry products</p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="400">
-                <a href="products.html" class="btn btn-primary">Explore</a>
-                <a href="about.html" class="btn btn-outline">About</a>
+    <div id="content-wrapper">
+        <nav class="fixed top-0 left-0 right-0 z-50 nav-container">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="index.html" class="flex items-center gap-2">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="url(#goldGrad)" stroke="#d4af37" stroke-width="0.5"/>
+                        <path d="M2 17L12 22L22 17" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="goldGrad" x1="2" y1="2" x2="22" y2="12" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#bf953f"/>
+                                <stop offset="0.5" stop-color="#fcf6ba"/>
+                                <stop offset="1" stop-color="#aa771c"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="serif text-xl md:text-2xl font-bold tracking-wide" style="color:#fdfbf7">Golden Gems</span>
+                </a>
+                <div class="hidden md:flex space-x-10">
+                    <a href="index.html" class="nav-link active">Home</a>
+                    <a href="products.html" class="nav-link">Collections</a>
+                    <a href="about.html" class="nav-link">Atelier</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+                <button class="md:hidden p-2 text-white hover:text-[#d4af37] transition-colors" onclick="document.getElementById('mmenu').classList.toggle('hidden'); document.getElementById('mmenu').classList.toggle('opacity-0'); document.getElementById('mmenu').classList.toggle('translate-y-[-10px]')">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
             </div>
-        </div>
-    </section>
-    <section class="py-16 px-4" style="background:#1c1917">
-        <div class="max-w-6xl mx-auto text-center">
-            <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:#fbbf24;margin-bottom:3rem" data-aos="fade-up">Why Choose Us</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="card" data-aos="fade-up" data-aos-delay="0"><span style="font-size:2.5rem">💎</span><h3 style="font-weight:600;margin:1rem 0;color:#fbbf24">Quality First</h3><p style="color:#fffbeb70;font-size:0.875rem">Premium products curated for you</p></div>
-                <div class="card" data-aos="fade-up" data-aos-delay="100"><span style="font-size:2.5rem">🚚</span><h3 style="font-weight:600;margin:1rem 0;color:#fbbf24">Fast Delivery</h3><p style="color:#fffbeb70;font-size:0.875rem">Quick shipping worldwide</p></div>
-                <div class="card" data-aos="fade-up" data-aos-delay="200"><span style="font-size:2.5rem">⭐</span><h3 style="font-weight:600;margin:1rem 0;color:#fbbf24">Best Support</h3><p style="color:#fffbeb70;font-size:0.875rem">24/7 customer assistance</p></div>
-            </div>
-        </div>
-    </section>
-    
-<footer style="padding:2rem 0;border-top:1px solid #fbbf2430;background:#1c1917;color:#fffbeb">
-    <div class="max-w-7xl mx-auto px-4">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-8">
-            <div>
-                <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:#fbbf24;margin-bottom:0.75rem">Golden Gems</h3>
-                <p style="color:#fffbeb80;font-size:0.875rem">Premium jewelry since 2026.</p>
-            </div>
-            <div>
-                <h4 style="font-weight:600;margin-bottom:0.75rem;color:#fffbeb">Quick Links</h4>
-                <div class="flex flex-col space-y-2">
-                    <a href="products.html" class="footer-link">Products</a>
-                    <a href="about.html" class="footer-link">About</a>
-                    <a href="contact.html" class="footer-link">Contact</a>
+            <div id="mmenu" class="hidden md:hidden absolute w-full bg-[#0a0a0c] border-b border-[#d4af37]/20 transition-all duration-300 opacity-0 translate-y-[-10px]">
+                <div class="px-6 py-4 flex flex-col space-y-4">
+                    <a href="index.html" class="nav-link active block w-full py-2">Home</a>
+                    <a href="products.html" class="nav-link block w-full py-2">Collections</a>
+                    <a href="about.html" class="nav-link block w-full py-2">Atelier</a>
+                    <a href="contact.html" class="nav-link block w-full py-2">Contact</a>
                 </div>
             </div>
-            <div>
-                <h4 style="font-weight:600;margin-bottom:0.75rem;color:#fffbeb">Contact</h4>
-                <p style="color:#fffbeb80;font-size:0.875rem">info@goldengems.com</p>
-                <p style="color:#fffbeb80;font-size:0.875rem">+1 234 567 8900</p>
+        </nav>
+
+        <section class="min-h-screen flex items-center justify-center pt-24 px-6 relative">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.05)_0%,transparent_60%)] pointer-events-none"></div>
+            <div class="text-center max-w-5xl mx-auto relative z-10">
+                <p class="subtitle mb-6" data-aos="fade-down" data-aos-duration="1000">Exquisite Craftsmanship</p>
+                <h1 class="hero-text mb-8" data-aos="zoom-out" data-aos-duration="1200" data-aos-delay="200">
+                    The Art of <br/><span class="gold-text italic pr-4">Elegance</span>
+                </h1>
+                <p class="text-lg md:text-xl mb-12 font-light text-white/60 max-w-2xl mx-auto" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">Discover a world where brilliant design meets unparalleled craftsmanship. Curated collections for those who demand the extraordinary.</p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+                    <a href="products.html" class="btn btn-primary">View Collection</a>
+                    <a href="about.html" class="btn btn-outline">Our Heritage</a>
+                </div>
             </div>
-        </div>
-        <div style="text-align:center;padding-top:1rem;border-top:1px solid #fbbf2420">
-            <p style="color:#fffbeb60;font-size:0.75rem">© 2026 Golden Gems. All rights reserved.</p>
-        </div>
+
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center animate-bounce" style="opacity: 0.5;">
+                <span class="text-[10px] uppercase tracking-[0.2em] mb-2 text-[#d4af37]">Scroll</span>
+                <div class="w-[1px] h-[30px] bg-gradient-to-b from-[#d4af37] to-transparent"></div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 relative bg-[#050505]">
+            <div class="absolute top-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#d4af37]/20 to-transparent"></div>
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <p class="subtitle mb-4" data-aos="fade-up">The Standard</p>
+                    <h2 class="serif text-4xl md:text-5xl font-bold" data-aos="fade-up" data-aos-delay="100">Why <span class="gold-text">Golden Gems</span></h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="glass-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-16 h-16 rounded-full border border-[#d4af37]/30 flex items-center justify-center mb-8 relative overflow-hidden group">
+                            <div class="absolute inset-0 gold-gradient-bg opacity-10 group-hover:opacity-20 transition-opacity"></div>
+                            <svg class="w-8 h-8 text-[#d4af37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                        </div>
+                        <h3 class="serif text-2xl mb-4 text-white">Exceptional Quality</h3>
+                        <p class="text-white/50 text-sm leading-relaxed font-light">Every piece in our collection is rigorously inspected to ensure the highest standards of clarity, cut, and craftsmanship.</p>
+                    </div>
+
+                    <div class="glass-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-16 h-16 rounded-full border border-[#d4af37]/30 flex items-center justify-center mb-8 relative overflow-hidden group">
+                            <div class="absolute inset-0 gold-gradient-bg opacity-10 group-hover:opacity-20 transition-opacity"></div>
+                            <svg class="w-8 h-8 text-[#d4af37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                        </div>
+                        <h3 class="serif text-2xl mb-4 text-white">Secure Delivery</h3>
+                        <p class="text-white/50 text-sm leading-relaxed font-light">Complimentary insured shipping on all orders worldwide, delivered in our signature discreet and secure packaging.</p>
+                    </div>
+
+                    <div class="glass-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="w-16 h-16 rounded-full border border-[#d4af37]/30 flex items-center justify-center mb-8 relative overflow-hidden group">
+                            <div class="absolute inset-0 gold-gradient-bg opacity-10 group-hover:opacity-20 transition-opacity"></div>
+                            <svg class="w-8 h-8 text-[#d4af37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        </div>
+                        <h3 class="serif text-2xl mb-4 text-white">Lifetime Warranty</h3>
+                        <p class="text-white/50 text-sm leading-relaxed font-light">We stand behind our creations with a comprehensive lifetime warranty covering cleaning, inspections, and prong tightening.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 bg-[#0a0a0c] relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-[#d4af37]/5 rounded-full blur-[100px] pointer-events-none"></div>
+            <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#d4af37]/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
+                <div class="w-full md:w-1/2" data-aos="fade-right">
+                    <div class="aspect-[4/5] relative border border-white/10 p-4">
+                        <div class="absolute inset-0 border border-[#d4af37]/30 m-6"></div>
+                        <img src="https://images.unsplash.com/photo-1599643478524-fb66f72200dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Premium Jewelry Collection" class="w-full h-full object-cover filter brightness-75 contrast-125 grayscale-[30%]">
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2" data-aos="fade-left">
+                    <p class="subtitle mb-4">Bespoke Design</p>
+                    <h2 class="serif text-4xl md:text-5xl font-bold mb-8">Crafted for <br/>Your <span class="gold-text italic">Legacy</span></h2>
+                    <p class="text-white/60 mb-8 font-light leading-relaxed">Our master artisans combine centuries-old techniques with modern precision to create pieces that transcend time. Each gem is meticulously selected and set by hand in our private atelier.</p>
+                    <a href="about.html" class="btn btn-outline border-none border-b border-[#d4af37] !px-0 !py-2 hover:bg-transparent hover:tracking-widest">Discover Our Process</a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-[#050505] pt-20 pb-10 px-6 relative border-t border-white/5">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                    <div class="md:col-span-2">
+                        <a href="index.html" class="flex items-center gap-2 mb-6">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#d4af37"/>
+                            </svg>
+                            <span class="serif text-2xl font-bold text-white">Golden Gems</span>
+                        </a>
+                        <p class="text-white/40 text-sm font-light leading-relaxed max-w-sm mb-8">Curating the world's most exquisite fine jewelry since 2026. A commitment to uncompromising quality and timeless elegance.</p>
+
+                        <!-- Newsletter -->
+                        <div class="flex max-w-md">
+                            <input type="email" placeholder="Subscribe to our newsletter" class="input !rounded-r-none !border-r-0 !bg-transparent !py-3 focus:!box-shadow-none">
+                            <button class="bg-[#d4af37] text-black px-6 text-xs uppercase tracking-widest font-semibold hover:bg-white transition-colors">Join</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="serif text-xl mb-6 text-white">Collections</h4>
+                        <div class="flex flex-col space-y-4">
+                            <a href="products.html" class="footer-link">Bridal</a>
+                            <a href="products.html" class="footer-link">High Jewelry</a>
+                            <a href="products.html" class="footer-link">Watches</a>
+                            <a href="products.html" class="footer-link">Gifts</a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="serif text-xl mb-6 text-white">Maison</h4>
+                        <div class="flex flex-col space-y-4">
+                            <a href="about.html" class="footer-link">Our Heritage</a>
+                            <a href="about.html" class="footer-link">Craftsmanship</a>
+                            <a href="contact.html" class="footer-link">Boutiques</a>
+                            <a href="contact.html" class="footer-link">Client Services</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/10 text-xs text-white/30 font-light tracking-wider uppercase">
+                    <p>© 2026 Golden Gems. All rights reserved.</p>
+                    <div class="flex space-x-6 mt-4 md:mt-0">
+                        <a href="#" class="hover:text-[#d4af37] transition-colors">Privacy</a>
+                        <a href="#" class="hover:text-[#d4af37] transition-colors">Terms</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
     </div>
-</footer>
-    <script>AOS.init({duration:800,once:true});</script>
+
     <script>
-const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,1e3),renderer=new THREE.WebGLRenderer({alpha:true});
-renderer.setSize(innerWidth,innerHeight);document.getElementById('canvas-container').appendChild(renderer.domElement);camera.position.z=5;
-const colors = [0xfbbf24];
-for(let i=0;i<100;i++){
-    const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.15,16,16),new THREE.MeshStandardMaterial({color:colors[0],metalness:0.5,roughness:0.5}));
-    sphere.position.set((Math.random()-.5)*20,(Math.random()-.5)*20,(Math.random()-.5)*20);
-    scene.add(sphere);
-}
-scene.add(new THREE.PointLight(colors[0],1,50));scene.add(new THREE.AmbientLight(0xffffff,0.5));
-(function animate(){requestAnimationFrame(animate);scene.rotation.y+=0.001;renderer.render(scene,camera)})();
-window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+        AOS.init({duration: 1000, once: true, offset: 50});
+
+        // Sticky Nav styling
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.nav-container');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(5,5,5,0.95)';
+                nav.style.borderBottom = '1px solid rgba(212,175,55,0.2)';
+            } else {
+                nav.style.background = 'rgba(5,5,5,0.5)';
+                nav.style.borderBottom = '1px solid rgba(212,175,55,0.05)';
+            }
+        });
+
+        // Enhanced Premium 3D Background - Gemstone / Diamond Dust
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+
+        // Add subtle fog for depth
+        scene.fog = new THREE.FogExp2(0x050505, 0.05);
+
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        camera.position.z = 12;
+
+        // Group for rotation
+        const group = new THREE.Group();
+        scene.add(group);
+
+        // Materials
+        const goldMaterial = new THREE.MeshStandardMaterial({
+            color: 0xd4af37,
+            metalness: 0.9,
+            roughness: 0.2,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.15
+        });
+
+        const solidGoldMaterial = new THREE.MeshStandardMaterial({
+            color: 0xd4af37,
+            metalness: 1.0,
+            roughness: 0.1,
+            envMapIntensity: 1.0
+        });
+
+        // 1. Central Abstract Gem Shape (Octahedron)
+        const gemGeo = new THREE.OctahedronGeometry(3.5, 0);
+        const gem = new THREE.Mesh(gemGeo, goldMaterial);
+        group.add(gem);
+
+        const gemSolidGeo = new THREE.OctahedronGeometry(2, 0);
+        const gemSolid = new THREE.Mesh(gemSolidGeo, new THREE.MeshStandardMaterial({
+            color: 0x111111,
+            metalness: 0.8,
+            roughness: 0.4
+        }));
+        group.add(gemSolid);
+
+        // 2. Surrounding Rings
+        const ring1 = new THREE.Mesh(new THREE.TorusGeometry(5, 0.02, 16, 100), solidGoldMaterial);
+        ring1.rotation.x = Math.PI / 2;
+        group.add(ring1);
+
+        const ring2 = new THREE.Mesh(new THREE.TorusGeometry(6.5, 0.01, 16, 100), solidGoldMaterial);
+        ring2.rotation.y = Math.PI / 3;
+        group.add(ring2);
+
+        // 3. Floating Gold Particles
+        const particlesGeo = new THREE.BufferGeometry();
+        const particleCount = 400;
+        const posArray = new Float32Array(particleCount * 3);
+
+        for(let i = 0; i < particleCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 25;
+        }
+
+        particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particleMaterial = new THREE.PointsMaterial({
+            size: 0.05,
+            color: 0xd4af37,
+            transparent: true,
+            opacity: 0.6,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particleMesh = new THREE.Points(particlesGeo, particleMaterial);
+        scene.add(particleMesh);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+
+        const pointLight1 = new THREE.PointLight(0xd4af37, 2, 50);
+        pointLight1.position.set(5, 5, 5);
+        scene.add(pointLight1);
+
+        const pointLight2 = new THREE.PointLight(0xffffff, 1, 50);
+        pointLight2.position.set(-5, -5, -5);
+        scene.add(pointLight2);
+
+        // Mouse interaction
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetX = 0;
+        let targetY = 0;
+
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX - window.innerWidth / 2) * 0.001;
+            mouseY = (event.clientY - window.innerHeight / 2) * 0.001;
+        });
+
+        // Animation Loop
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const elapsedTime = clock.getElapsedTime();
+
+            targetX = mouseX * 0.5;
+            targetY = mouseY * 0.5;
+
+            // Smooth mouse follow
+            group.rotation.y += 0.05 * (targetX - group.rotation.y);
+            group.rotation.x += 0.05 * (targetY - group.rotation.x);
+
+            // Auto rotation
+            gem.rotation.y += 0.002;
+            gem.rotation.x += 0.001;
+            gemSolid.rotation.y -= 0.001;
+
+            ring1.rotation.z += 0.001;
+            ring1.rotation.x = Math.PI / 2 + Math.sin(elapsedTime * 0.5) * 0.2;
+
+            ring2.rotation.z -= 0.0015;
+
+            // Particles slow rotation
+            particleMesh.rotation.y -= 0.0005;
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
     </script>
 </body>
 </html>
